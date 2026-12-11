@@ -34,3 +34,4 @@ https://www.facebook.com/cnn/videos/10155529876156509/
 Di kedua versi, input yang gagal ditandai dengan nomor barisnya. Nomor video lain tetap mengikuti urutan input. Kalau semua input gagal, ZIP tidak dibuat.
 
 Alat ini memakai fungsi `alldown()` dari [shaon-videos-downloader](https://github.com/shaonproject/shaon-videos-downloader). Paket mengirim link yang kamu masukkan ke layanan unduhan pihak ketiga. Ketersediaan video bergantung pada respons layanan itu dan Facebook.
+# reelsku
