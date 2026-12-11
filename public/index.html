@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>FB Downloader</title>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>FB Downloader</h1>
+        <p>Unduh video dan Reel Facebook publik.</p>
+      </header>
+
+      <form id="download-form">
+        <div class="field">
+          <label for="links">URL atau ID video Facebook</label>
+          <textarea id="links" name="links" rows="5" required spellcheck="false"
+            autocapitalize="off" autocomplete="off" placeholder="https://www.facebook.com/reel/…"
+            aria-describedby="links-help"></textarea>
+          <p class="hint" id="links-help">Masukkan satu URL atau ID angka per baris. Beberapa video akan dikemas sebagai ZIP.</p>
+        </div>
+
+        <div class="field">
+          <label for="file-name">Nama file <span class="optional">(opsional)</span></label>
+          <input id="file-name" name="fileName" type="text" autocomplete="off" placeholder="Nama video">
+        </div>
+
+        <button type="submit">Unduh</button>
+
+        <div id="result" class="result" hidden>
+          <p id="status" role="status"></p>
+          <ul id="failures" hidden></ul>
+          <a id="download-link" hidden>Unduh file</a>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

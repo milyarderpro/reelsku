@@ -1,0 +1,17 @@
+{
+  "name": "fbdownloader",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node web.js",
+    "download": "node fbdownloader.js"
+  },
+  "engines": {
+    "node": ">=22.1.0"
+  },
+  "dependencies": {
+    "shaon-videos-downloader": "https://codeload.github.com/shaonproject/shaon-videos-downloader/tar.gz/e0dd5f874d3c18e221319f3b7350c0881403e939",
+    "yazl": "3.3.1"
+  }
+}

@@ -1,0 +1,97 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  color: #edf2fb;
+  background: #10151e;
+  line-height: 1.55;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body { margin: 0; }
+
+main {
+  width: min(100% - 2rem, 42rem);
+  margin: clamp(2rem, 10vh, 6rem) auto;
+}
+
+header { margin-bottom: 1.65rem; }
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -.045em;
+}
+
+p { margin: .5rem 0 0; }
+header p, .hint, .optional { color: #b2bfd5; }
+
+form {
+  display: grid;
+  gap: 1.4rem;
+  padding: clamp(1.1rem, 4vw, 2rem);
+  background: #191f2b;
+  border: 1px solid #303b4f;
+  border-radius: 1.25rem;
+  box-shadow: 0 16px 48px #0005;
+}
+
+.field { display: grid; gap: .45rem; }
+
+label { font-weight: 650; }
+.optional { font-weight: 400; }
+
+input, textarea, button { font: inherit; }
+
+input, textarea {
+  width: 100%;
+  min-width: 0;
+  padding: .65rem .8rem;
+  color: inherit;
+  background: #111824;
+  border: 1px solid #52637f;
+  border-radius: .6rem;
+}
+
+textarea { resize: vertical; }
+input::placeholder, textarea::placeholder { color: #9cacc5; }
+.hint { margin: 0; font-size: .9rem; }
+
+button {
+  justify-self: start;
+  min-width: 8rem;
+  padding: .65rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: .65rem;
+  color: #0b1930;
+  background: #8ab4ff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover { background: #adcaff; }
+button:disabled { cursor: wait; opacity: .75; }
+input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 3px solid #8ab4ff;
+  outline-offset: 2px;
+}
+
+.result {
+  padding: .8rem 1rem;
+  background: #202e46;
+  border-radius: .65rem;
+  overflow-wrap: anywhere;
+}
+
+.result[data-state="error"] { background: #39252e; }
+.result p { margin: 0; font-weight: 600; }
+.result ul { margin: .5rem 0; padding-inline-start: 1.25rem; }
+.result li { margin: .25rem 0; }
+.result a { display: inline-block; margin-top: .45rem; color: #adcaff; }
+
+@media (max-width: 31rem) {
+  main { margin-block: 1.75rem; }
+  button { justify-self: stretch; }
+}
