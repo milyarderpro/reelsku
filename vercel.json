@@ -1,0 +1,30 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "public",
+  "functions": {
+    "api/download.js": {
+      "supportsCancellation": true
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/((?:https(?::|%3[aA])|(?:[a-zA-Z0-9-]+\\.)*facebook\\.com(?:/|$)|fb\\.watch(?:/|$)).*)",
+      "destination": "/"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+        }
+      ]
+    }
+  ]
+}

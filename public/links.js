@@ -28,6 +28,10 @@ export function facebookVideoUrls(input) {
   ];
 }
 
+export function splitVideoInputs(input) {
+  return input.split(/\r?\n/).map(link => link.trim()).filter(Boolean);
+}
+
 export function shortcutLink({ pathname, search }) {
   let input = pathname.slice(1);
   if (!/^(?:https?:|https?%3a|(?:[a-z\d-]+\.)*facebook\.com(?:\/|$)|fb\.watch(?:\/|$))/i.test(input)) {

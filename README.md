@@ -10,7 +10,7 @@ npm start
 
 Buka `http://localhost:3000`. Masukkan URL lengkap atau ID video berupa angka, satu per baris, isi nama file jika diperlukan, lalu klik **Unduh**. Satu video menghasilkan MP4. Beberapa video menghasilkan satu ZIP.
 
-Untuk langsung mengunduh satu video dengan nama otomatis, buka alamat seperti `http://localhost:3000/www.facebook.com/reel/123456789/` atau `http://localhost:3000/https://www.facebook.com/reel/123456789/`. Ganti bagian Facebook dengan link yang ingin diunduh. File web tersedia untuk diunduh ulang dari hasil yang sama selama 10 menit setelah akses terakhir.
+Untuk langsung mengunduh satu video dengan nama otomatis, buka alamat seperti `http://localhost:3000/www.facebook.com/reel/123456789/` atau `http://localhost:3000/https://www.facebook.com/reel/123456789/`. Ganti bagian Facebook dengan link yang ingin diunduh. Tautan unduh ulang tersedia di halaman hasil sampai tab ditutup, dimuat ulang, atau unduhan baru dimulai.
 
 ## Versi terminal
 
@@ -35,3 +35,9 @@ Di kedua versi, input yang gagal ditandai dengan nomor barisnya. Nomor video lai
 
 Alat ini memakai fungsi `alldown()` dari [shaon-videos-downloader](https://github.com/shaonproject/shaon-videos-downloader). Paket mengirim link yang kamu masukkan ke layanan unduhan pihak ketiga. Ketersediaan video bergantung pada respons layanan itu dan Facebook.
 # reelsku
+
+## Deploy lewat GitHub ke Vercel
+
+Impor repo ini di Vercel dengan **Root Directory** `./` dan **Framework Preset** `Other`. Folder `public/` berisi halaman web. Rute `/api/download` dijalankan oleh Vercel Function dan mengirim MP4 atau ZIP dalam respons yang sama. Konfigurasi di `vercel.json` juga mengarahkan tautan cepat Facebook ke halaman utama.
+
+Setelah perubahan masuk ke branch GitHub yang terhubung ke Vercel, buka hasil deployment terbaru dan coba satu video, lalu beberapa video. Permintaan biasa ke `/api/download` menampilkan respons `405` dengan petunjuk memakai form. Itu menandakan rutenya sudah terpasang.
